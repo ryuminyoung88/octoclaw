@@ -1,0 +1,186 @@
+/* Fira Code — data, logs, code blocks */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Font families ────────────────────────────────────────────
+   --font-geist-sans   injected by next/font in layout.tsx
+   --font-fira-code    loaded above via Google Fonts           */
+:root {
+  --font-fira-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);   /* UI labels, body */
+  --font-mono: var(--font-fira-code);    /* data, logs, code */
+
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+  --color-sidebar:                     var(--sidebar);
+  --color-sidebar-foreground:          var(--sidebar-foreground);
+  --color-sidebar-primary:             var(--sidebar-primary);
+  --color-sidebar-primary-foreground:  var(--sidebar-primary-foreground);
+  --color-sidebar-accent:              var(--sidebar-accent);
+  --color-sidebar-accent-foreground:   var(--sidebar-accent-foreground);
+  --color-sidebar-border:              var(--sidebar-border);
+  --color-sidebar-ring:                var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* ── Design tokens (always dark) ─────────────────────────────
+   #0a0a0a  bg       → oklch(0.06  0     0  )
+   #111111  card     → oklch(0.10  0     0  )
+   #1f2937  border   → oklch(0.23  0.02  254)
+   #3b82f6  primary  → oklch(0.62  0.21  259)
+   ─────────────────────────────────────────────────────────── */
+:root {
+  --background:           oklch(0.06 0    0  );   /* #0a0a0a deep charcoal */
+  --foreground:           oklch(0.93 0    0  );
+
+  --card:                 oklch(0.10 0    0  );   /* #111 */
+  --card-foreground:      oklch(0.93 0    0  );
+  --popover:              oklch(0.10 0    0  );
+  --popover-foreground:   oklch(0.93 0    0  );
+
+  --primary:              oklch(0.62 0.21 259);   /* #3b82f6 neon blue */
+  --primary-foreground:   oklch(0.98 0    0  );
+
+  --secondary:            oklch(0.14 0    0  );
+  --secondary-foreground: oklch(0.82 0    0  );
+  --muted:                oklch(0.14 0    0  );
+  --muted-foreground:     oklch(0.50 0    0  );
+  --accent:               oklch(0.17 0    0  );
+  --accent-foreground:    oklch(0.93 0    0  );
+  --destructive:          oklch(0.65 0.22  27);
+
+  --border:               oklch(0.23 0.02 254);   /* #1f2937 */
+  --input:                oklch(0.23 0.02 254);
+  --ring:                 oklch(0.62 0.21 259);
+
+  --radius: 0.375rem;
+
+  --sidebar:                     oklch(0.09 0    0  );
+  --sidebar-foreground:          oklch(0.82 0    0  );
+  --sidebar-primary:             oklch(0.62 0.21 259);
+  --sidebar-primary-foreground:  oklch(0.98 0    0  );
+  --sidebar-accent:              oklch(0.14 0    0  );
+  --sidebar-accent-foreground:   oklch(0.93 0    0  );
+  --sidebar-border:              oklch(0.23 0.02 254);
+  --sidebar-ring:                oklch(0.62 0.21 259);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+@layer base {
+  * { @apply border-border outline-ring/50; }
+
+  html {
+    color-scheme: dark;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #0a0a0a; /* strict — overrides any token rounding */
+    color: oklch(0.93 0 0);
+    /* No static grid — ASCII fluid canvas handles background texture */
+  }
+
+  /* Neon-blue text selection */
+  ::selection {
+    background-color: #3b82f6;
+    color: #ffffff;
+  }
+  ::-moz-selection {
+    background-color: #3b82f6;
+    color: #ffffff;
+  }
+
+  /* Fira Code for all data/terminal/code contexts */
+  code, pre, kbd, samp,
+  .font-data { font-family: var(--font-fira-code); }
+
+  /* Terminal — strict monospace, Fira Code ligatures enabled */
+  [data-slot="terminal"] {
+    font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-feature-settings: "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar             { width: 5px; height: 5px; }
+::-webkit-scrollbar-track       { background: oklch(0.06 0 0); }
+::-webkit-scrollbar-thumb       { background: oklch(0.22 0.02 254); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.30 0.03 259); }
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes log-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+@layer utilities {
+  .glow-primary {
+    box-shadow: 0 0 0 1px oklch(0.62 0.21 259 / 0.4),
+                0 0 12px oklch(0.62 0.21 259 / 0.15);
+  }
+  .border-base { border: 1px solid #1f2937; }
+
+  /* Glass panel — 50% opacity + blur for sidebar/terminal */
+  .glass-panel {
+    background-color: rgba(10, 10, 10, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #1f2937;
+  }
+
+  /* Log line — fade + slide up when appended */
+  .log-line {
+    animation: log-fade-up 0.22s ease-out both;
+  }
+}
+
+/* ── Sidebar icon hover glow ──────────────────────────────── */
+/* Applies neon blue drop-shadow to inactive icons on hover.  */
+/* Active icons already have the glow via inline style.       */
+.nav-icon-pill svg {
+  transition: filter 0.18s ease, color 0.18s ease;
+}
+.nav-btn:hover .nav-icon-pill svg {
+  filter: drop-shadow(0 0 7px rgba(59, 130, 246, 0.75));
+}
